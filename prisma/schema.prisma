@@ -1,0 +1,20 @@
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model OHLC {
+  id      Int      @id @default(autoincrement())
+  date    DateTime
+  open    Decimal
+  high    Decimal
+  low     Decimal
+  close   Decimal
+  volume  BigInt
+  @@index([date])
+}
